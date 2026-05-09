@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Next.js: debug server",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev"
+    },
+    {
+      "name": "Next.js: debug tests",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run test:watch"
+    },
+    {
+      "name": "Supabase Edge Functions",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run supabase:functions:serve"
+    }
+  ]
+}

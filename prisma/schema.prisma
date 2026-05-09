@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+  trips     Trip[]
+}
+
+model Trip {
+  id            String            @id @default(cuid())
+  userId        String
+  originLat     Float
+  originLng     Float
+  startDate     DateTime
+  endDate       DateTime
+  maxDriveHours Int
+  budgetBand    String
+  partyType     String
+  status        String            @default("draft")
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  preferences   TripPreference[]
+  options       ItineraryOption[]
+  events        TripEvent[]
+
+  @@index([userId, startDate])
+}
+
+model TripPreference {
+  id       String @id @default(cuid())
+  tripId   String
+  category String
+  weight   Float
+  trip     Trip   @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  @@index([tripId, category])
+}
+
+model ItineraryOption {
+  id                String         @id @default(cuid())
+  tripId            String
+  optionType        String
+  totalDriveMinutes Int
+  totalEstCost      Int
+  score             Float
+  createdAt         DateTime       @default(now())
+  trip              Trip           @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  days              ItineraryDay[]
+
+  @@index([tripId, optionType])
+}
+
+model ItineraryDay {
+  id          String          @id @default(cuid())
+  optionId    String
+  dayIndex    Int
+  summaryText String
+  option      ItineraryOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+  stops       ItineraryStop[]
+
+  @@index([optionId, dayIndex])
+}
+
+model ItineraryStop {
+  id              String       @id @default(cuid())
+  dayId            String
+  poiId            String
+  stopOrder        Int
+  arrivalTime      DateTime
+  durationMinutes  Int
+  rationaleText    String
+  confidence       Float
+  day              ItineraryDay @relation(fields: [dayId], references: [id], onDelete: Cascade)
+  poi              Poi          @relation(fields: [poiId], references: [id], onDelete: Restrict)
+
+  @@index([dayId, stopOrder])
+}
+
+model Poi {
+  id          String   @id @default(cuid())
+  name        String
+  category    String
+  lat         Float
+  lng         Float
+  rating      Float
+  reviewCount Int
+  hoursJson   String
+  source      String
+  stops       ItineraryStop[]
+
+  @@index([category, rating])
+}
+
+model TripEvent {
+  id         String   @id @default(cuid())
+  tripId      String
+  eventType   String
+  payloadJson String
+  createdAt   DateTime @default(now())
+  trip        Trip      @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  @@index([tripId, createdAt])
+}

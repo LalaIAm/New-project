@@ -1,0 +1,8 @@
+.next
+.vercel
+coverage
+node_modules
+package-lock.json
+supabase/.branches
+supabase/.temp
+types/database.types.ts
