@@ -1,0 +1,111 @@
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.label {
+  color: var(--td-color-foreground);
+  font-family: var(--td-font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.controlWrap {
+  position: relative;
+}
+
+.control {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0)),
+    var(--td-color-surface);
+  border: 1px solid var(--td-color-border);
+  border-radius: var(--td-radius-base);
+  color: var(--td-color-foreground);
+  font-family: var(--td-font-body);
+  outline: none;
+  width: 100%;
+  transition:
+    background-color var(--td-transition-base) var(--td-ease-standard),
+    border-color var(--td-transition-base) var(--td-ease-standard),
+    box-shadow var(--td-transition-base) var(--td-ease-standard),
+    transform var(--td-transition-fast) var(--td-ease-standard);
+}
+
+.control::placeholder {
+  color: color-mix(in srgb, var(--td-color-muted) 78%, transparent);
+}
+
+.control:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--td-color-secondary) 65%, var(--td-color-border) 35%);
+}
+
+.control:focus {
+  border-color: var(--td-color-accent);
+  box-shadow: var(--td-shadow-focus);
+}
+
+.control:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+.small {
+  font-size: 0.875rem;
+  min-height: 34px;
+  padding: 0 10px;
+}
+
+.medium {
+  font-size: 0.9375rem;
+  min-height: 42px;
+  padding: 0 12px;
+}
+
+.large {
+  font-size: 1rem;
+  min-height: 50px;
+  padding: 0 16px;
+}
+
+.textarea {
+  line-height: 1.5;
+  min-height: 120px;
+  padding-bottom: 12px;
+  padding-top: 12px;
+  resize: vertical;
+}
+
+.select {
+  appearance: none;
+  padding-right: 40px;
+}
+
+.selectIcon {
+  color: var(--td-color-muted);
+  font-size: 0.75rem;
+  pointer-events: none;
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.error {
+  border-color: var(--td-color-error);
+}
+
+.error:focus {
+  border-color: var(--td-color-error);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--td-color-error) 28%, transparent);
+}
+
+.message {
+  color: var(--td-color-muted);
+  font-family: var(--td-font-body);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.errorMessage {
+  color: color-mix(in srgb, var(--td-color-error) 82%, var(--td-color-foreground) 18%);
+}
